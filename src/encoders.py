@@ -2,7 +2,6 @@ import functools
 import numpy as np
 import pandas as pd
 import seaborn as sns
-import rpy2.robjects as ro
 
 from category_encoders import (
     BackwardDifferenceEncoder,
@@ -23,9 +22,19 @@ from category_encoders import (
 )
 from collections import defaultdict
 from dirty_cat import MinHashEncoder
-from rpy2.robjects.packages import importr
-from rpy2.robjects import pandas2ri
-from rpy2.robjects.conversion import localconverter
+try:
+    import rpy2.robjects as ro
+    from rpy2.robjects.packages import importr
+    from rpy2.robjects import pandas2ri
+    from rpy2.robjects.conversion import localconverter
+
+    RPY2_AVAILABLE = True
+except ModuleNotFoundError:
+    ro = None
+    importr = None
+    pandas2ri = None
+    localconverter = None
+    RPY2_AVAILABLE = False
 from sklearn.base import BaseEstimator, TransformerMixin, clone
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import LabelEncoder
@@ -206,6 +215,11 @@ class RGLMMEncoder(Encoder):
         Computational Statistics, 37(5), 2671-2692.
 
     """
+    if not RPY2_AVAILABLE:
+        raise ImportError(
+            "RGLMMEncoder requires rpy2 and R. "
+            "Install the optional R dependencies to use this encoder."
+        )
 
     def __init__(self, default=-1, **kwargs):
         super().__init__(default=default, **kwargs)

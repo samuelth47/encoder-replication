@@ -259,6 +259,7 @@ analysis/result_analysis_backup.ipynb
 # Project-generated experiment outputs
 analysis/experimental_results/
 analysis/proposal_results/
+analysis/no_tuning_backup/
 
 # Local backup files
 *.backup

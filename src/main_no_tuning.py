@@ -15,10 +15,13 @@ from openml.exceptions import OpenMLServerException
 from openml.datasets import get_dataset
 try:
     from rpy2.rinterface_lib.callbacks import logger as rpy2_logger
+    from rpy2.robjects.packages import importr
+
+    RPY2_AVAILABLE = True
 except ModuleNotFoundError:
     rpy2_logger = None
-
-from rpy2.robjects.packages import importr
+    importr = None
+    RPY2_AVAILABLE = False
 from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
@@ -51,6 +54,12 @@ def main_loop(experiment_dir,
     c2 = isinstance(encoder, e.CVRegularized) and isinstance(encoder.base_encoder, e.RGLMMEncoder)
     c3 = isinstance(encoder, e.CVBlowUp) and isinstance(encoder.base_encoder, e.RGLMMEncoder)
     if c1 or c2 or c3:
+        if not RPY2_AVAILABLE:
+            raise RuntimeError(
+                "This encoder requires rpy2 and R. "
+                "Select a non-R encoder or install the optional R dependencies."
+            )
+
         importr("lme4")
         importr("base")
         importr("utils")

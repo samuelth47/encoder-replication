@@ -75,7 +75,7 @@ source .venv/bin/activate
 Install the required dependencies:
 
 ```bash
-uv pip install --python .venv/bin/python -r requirements-no-rpy2.txt
+uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
 ## Running the experiments
