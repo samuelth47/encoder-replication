@@ -1,0 +1,4 @@
+model,average_across_metrics
+DecisionTreeClassifier,0.43874076764643055
+KNeighborsClassifier,0.7571841258318229
+LogisticRegression,0.8907189603758907

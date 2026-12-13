@@ -1,0 +1,13 @@
+model,scoring,method,spearman_rho,spearman_p_value,jaccard_best,mean_rank_best,method_best
+DecisionTreeClassifier,balanced_accuracy_score,copeland,0.9394111922831737,0.0005310925211357727,1.0,OrdinalEncoder(),OrdinalEncoder()
+DecisionTreeClassifier,balanced_accuracy_score,wilcoxon_holm,0.5808178695515156,0.13110228460382825,0.14285714285714285,OrdinalEncoder(),BinaryEncoder(); CV5TargetEncoder; OneHotEncoder(); OrdinalEncoder(); SumEncoder(); TargetEncoder(); WOEEncoder()
+DecisionTreeClassifier,roc_auc_score,copeland,0.9700772721497398,6.548558831120599e-05,1.0,OrdinalEncoder(),OrdinalEncoder()
+DecisionTreeClassifier,roc_auc_score,wilcoxon_holm,0.7683498199278325,0.025927833888848187,0.16666666666666666,OrdinalEncoder(),CV5TargetEncoder; OneHotEncoder(); OrdinalEncoder(); SumEncoder(); TargetEncoder(); WOEEncoder()
+KNeighborsClassifier,balanced_accuracy_score,copeland,0.9518072289156626,0.00026980782792598434,1.0,WOEEncoder(),WOEEncoder()
+KNeighborsClassifier,balanced_accuracy_score,wilcoxon_holm,0.7683498199278325,0.025927833888848187,1.0,WOEEncoder(),WOEEncoder()
+KNeighborsClassifier,roc_auc_score,copeland,0.9639253854237598,0.00011421419825780708,0.0,WOEEncoder(),OneHotEncoder()
+KNeighborsClassifier,roc_auc_score,wilcoxon_holm,0.2738612787525831,0.5116069210870927,0.3333333333333333,WOEEncoder(),CV5TargetEncoder; TargetEncoder(); WOEEncoder()
+LogisticRegression,balanced_accuracy_score,copeland,0.9639253854237598,0.00011421419825780708,0.0,OneHotEncoder(),SumEncoder()
+LogisticRegression,balanced_accuracy_score,wilcoxon_holm,0.9636241116594317,0.00011707291460771192,0.5,OneHotEncoder(),OneHotEncoder(); SumEncoder()
+LogisticRegression,roc_auc_score,copeland,1.0,0.0,1.0,OneHotEncoder(),OneHotEncoder()
+LogisticRegression,roc_auc_score,wilcoxon_holm,0.9639253854237598,0.00011421419825780708,0.5,OneHotEncoder(),OneHotEncoder(); SumEncoder()
