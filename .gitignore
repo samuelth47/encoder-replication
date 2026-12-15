@@ -262,6 +262,7 @@ analysis/proposal_results/*
 !analysis/proposal_results/figures/
 !analysis/proposal_results/figures/**
 analysis/no_tuning_backup/
+src/create_figures.py
 
 # Local backup files
 *.backup
